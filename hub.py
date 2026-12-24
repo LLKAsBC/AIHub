@@ -1,9 +1,9 @@
 """AIHub local workstation. Single uvicorn process, one shared GPU queue."""
-import asyncio, contextlib, json, os, secrets, shutil, subprocess, time, tomllib, uuid
+import asyncio, contextlib, json, os, secrets, shutil, subprocess, sys, time, tomllib, uuid
 from pathlib import Path
 import httpx
 from devices import Manager,ram,hardware_profile,catalog as language_models,NAMES
-from enginekit import user_dir,binary,external_env,installed
+from enginekit import user_dir,binary,external_env,installed,WIN
 from params import Load,Inference
 from workflows import load_api_graph,inspect_workflow,summarize_workflows,apply_workflow
 from image_graph import scan_image_catalog,build_pro_graph
@@ -74,8 +74,9 @@ def cli():
 
 def gpu():
     try:
+        kw={'creationflags':subprocess.CREATE_NO_WINDOW} if WIN else {}
         p=subprocess.run(['nvidia-smi','-i','0','--query-gpu=name,memory.used,memory.total,memory.free,utilization.gpu',
-                          '--format=csv,noheader,nounits'],capture_output=True,timeout=3,check=True,text=True)
+                          '--format=csv,noheader,nounits'],capture_output=True,timeout=3,check=True,text=True,**kw)
         name,used,total,free,load=p.stdout.strip().split(',')
         return dict(name=name,used=int(used),total=int(total),free=int(free),load=int(load))
     except (OSError,subprocess.SubprocessError,ValueError):
@@ -167,8 +168,9 @@ async def render_audio(uid,cmd):
     dst=OUT/(uid+('.png' if sd else '.wav'))
     log=OUT/(uid+'.log')
     with log.open('wb') as err:
+        kw={'creationflags':subprocess.CREATE_NO_WINDOW} if WIN else {}
         proc=await asyncio.create_subprocess_exec(*cmd,'-o' if sd else '--out',str(dst),cwd=ROOT,env=external_env(cmd[0]),
-                                                 stdout=err,stderr=subprocess.STDOUT)
+                                                 stdout=err,stderr=subprocess.STDOUT,**kw)
         try:
             await asyncio.wait_for(proc.wait(),1800)
         finally:

@@ -223,6 +223,7 @@ class Library(QDialog):
         f=binary(self.root,self.cfg,'ffmpeg')
         if not f:self.note.setText('未找到 FFmpeg，可选择下载。');return
         def work():
-            r=subprocess.run([f,'-hide_banner','-filters'],capture_output=True,env=external_env(f),timeout=12,check=True)
+            kw={'creationflags':subprocess.CREATE_NO_WINDOW} if WIN else {}
+            r=subprocess.run([f,'-hide_banner','-filters'],capture_output=True,env=external_env(f),timeout=12,check=True,**kw)
             return '已检测到 rubberband，可进行音高与时长调整。' if b'rubberband' in r.stdout else '缺少 rubberband 滤镜，请换用完整版本。'
         self.run(work,self.note.setText)

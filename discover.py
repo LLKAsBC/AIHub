@@ -59,7 +59,7 @@ def scan(folder):
     private = {'voices', 'voicelibrary', 'voiceoutput', '参考音频'}
     if any(part.casefold() in private for part in root.parts):
         raise ValueError('自动查找跳过音频库和成品目录，请选择软件安装目录。')
-    if not root.is_dir() or root == Path('/') or root == Path.home():
+    if not root.is_dir() or root == Path(root.anchor) or root == Path.home():
         raise ValueError('请选择存放 AI 软件的目录，例如 ~/AI 或安装根目录。')
 
     paths = {k: [] for k in LABELS}
@@ -117,6 +117,9 @@ def scan(folder):
                     if f.is_file() and os.access(f, os.X_OK):
                         add('comfy_python', f)
                         break
+            for emb in (p / 'python_embeded' / 'python.exe', p.parent / 'python_embeded' / 'python.exe'):
+                if emb.is_file():
+                    add('comfy_python', emb)
 
         # InvokeAI fingerprint
         if 'invokeai.yaml' in files:

@@ -13,8 +13,9 @@ SR=48000
 def ff(args, data=None):
     try:
         exe=binary(user_dir(),{},'ffmpeg') or 'ffmpeg'
+        kw={'creationflags':subprocess.CREATE_NO_WINDOW} if sys.platform=='win32' else {}
         result=subprocess.run([exe,'-nostdin','-v','error',*args,'-ar',str(SR),'-ac','1','-f','f32le','pipe:1'],
-                              input=data, env=external_env(exe),capture_output=True,timeout=100)
+                              input=data, env=external_env(exe),capture_output=True,timeout=100,**kw)
     except FileNotFoundError:
         raise ValueError('请在引擎库中安装或指定 FFmpeg。')
     if result.returncode:

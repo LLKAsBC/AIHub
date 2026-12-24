@@ -181,7 +181,11 @@ def test_e2e_img2img_and_dubbing():
         # Prepare mock GPT-SoVITS + VoiceStudio
         gsv_dir = tmp / 'Engines/GPT-SoVITS'
         (gsv_dir / '.venv/bin').mkdir(parents=True)
-        os.symlink(sys.executable, gsv_dir / '.venv/bin/python')
+        try:
+            os.symlink(sys.executable, gsv_dir / '.venv/bin/python')
+        except OSError:
+            print('SKIP · symlink E2E requires POSIX or Windows Developer Mode')
+            return
         (gsv_dir / 'webui.py').touch()
         (gsv_dir / 'api_v2.py').write_text(
             "import sys\n"

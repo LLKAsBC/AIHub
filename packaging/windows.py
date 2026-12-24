@@ -14,6 +14,9 @@ def ignore(d,names):
     return [n for n in names if n in skip or n.endswith(('.pdb','.pyi'))]
 shutil.copytree(build/'winlibs',libs,ignore=ignore,dirs_exist_ok=True)
 for p in [*source.glob('*.py'),source/'settings.toml',source/'packages.json']:shutil.copy2(p,app/p.name)
-shutil.copy2(source/'README.txt',bundle/'使用说明.txt')
+if (source/'README.md').exists():shutil.copy2(source/'README.md',bundle/'README.md')
 if (source/'THIRD-PARTY.txt').exists():shutil.copy2(source/'THIRD-PARTY.txt',bundle)
+if (source/'LICENSE').exists():shutil.copy2(source/'LICENSE',bundle)
+if (source/'presets').is_dir():shutil.copytree(source/'presets',bundle/'presets',dirs_exist_ok=True)
+if (source/'docs').is_dir():shutil.copytree(source/'docs',bundle/'docs',dirs_exist_ok=True)
 print('Windows x64',bundle)

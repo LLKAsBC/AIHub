@@ -1,6 +1,6 @@
 """Lifecycle helpers. Executables are chosen locally, never supplied by MCP."""
 from pathlib import Path
-import asyncio, contextlib, json, os, shlex, shutil, socket, time
+import asyncio, contextlib, json, os, shlex, shutil, socket, subprocess, sys, time
 import httpx
 from profiles import prepare
 from enginekit import binary,installed,external_env,gguf_meta
@@ -267,7 +267,7 @@ class Manager:
                         cmd=[str(exe),'--root',str(cwd)]
                         env=dict(external_env(),INVOKEAI_HOST='127.0.0.1',INVOKEAI_PORT=str(prov.port),INVOKEAI_LAUNCH_BROWSER='false')
                     elif custom_meta and custom_meta.get('cmd'):
-                        parts=shlex.split(custom_meta['cmd'])
+                        parts=[x.strip('"') if sys.platform=='win32' else x for x in shlex.split(custom_meta['cmd'],posix=(sys.platform!='win32'))]
                         if not parts:raise ValueError('启动命令不能为空。')
                         parts[0]=os.path.expanduser(parts[0])
                         cmd=parts
@@ -283,7 +283,7 @@ class Manager:
                     if not present:
                         if not custom_meta.get('cmd'):
                             raise ValueError(f'{self.names[k]} 在 127.0.0.1:{cport} 未响应，请先启动服务或在卡片设置中填写启动命令。')
-                        parts=shlex.split(custom_meta['cmd'])
+                        parts=[x.strip('"') if sys.platform=='win32' else x for x in shlex.split(custom_meta['cmd'],posix=(sys.platform!='win32'))]
                         if not parts:raise ValueError('启动命令不能为空。')
                         parts[0]=os.path.expanduser(parts[0])
                         cmd=parts
@@ -306,6 +306,8 @@ class Manager:
                                 if cand.is_file() and os.access(cand,os.X_OK):
                                     py=cand;break
                             if py:break
+                        if not py and (gsv/'runtime'/'python.exe').is_file():
+                            py=gsv/'runtime'/'python.exe'
                     if not api_up:
                         if not gsv or not (gsv/'api_v2.py').is_file() or not py:
                             raise ValueError('请在设置中指定有效的 GPT-SoVITS 目录（含 api_v2.py 与虚拟环境）。')
@@ -395,8 +397,9 @@ class Manager:
                     if cmd:
                         self.last_cmd[k]=list(cmd)
                         with (self.root/'output'/(k+'.log')).open('wb') as log:
+                            kw={'creationflags':subprocess.CREATE_NO_WINDOW} if sys.platform=='win32' else {}
                             p=await asyncio.create_subprocess_exec(*cmd,stdout=log,stderr=log,
-                                        cwd=Path(cmd[1]).parent if k=='image' else (cwd or self.root),env=env or external_env(cmd[0]))
+                                        cwd=Path(cmd[1]).parent if k=='image' else (cwd or self.root),env=env or external_env(cmd[0]),**kw)
                         self.procs[k]=p
                         async with httpx.AsyncClient(trust_env=False,timeout=2) as client:
                             deadline=time.monotonic()+150
@@ -433,8 +436,9 @@ class Manager:
                                 raise ValueError('等待服务就绪超时，请查看日志。')
                     if aux_cmd:
                         with (self.root/'output'/(k+'_ui.log')).open('wb') as log:
+                            kw={'creationflags':subprocess.CREATE_NO_WINDOW} if sys.platform=='win32' else {}
                             ap=await asyncio.create_subprocess_exec(*aux_cmd,stdout=log,stderr=log,
-                                        cwd=aux_cwd or self.root,env=env or external_env(aux_cmd[0]))
+                                        cwd=aux_cwd or self.root,env=env or external_env(aux_cmd[0]),**kw)
                         self.aux_procs[k]=ap
                         async with httpx.AsyncClient(trust_env=False,timeout=2) as client:
                             deadline=time.monotonic()+45

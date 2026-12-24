@@ -120,7 +120,7 @@ with socketserver.TCPServer(('127.0.0.1', {web_port}), H) as srv:
                 {'id': ext_a1111, 'kind': 'a1111', 'name': 'Forge', 'tag': 'A1111生图', 'port': s_a1111.server_port, 'budget': 2},
                 {'id': ext_tts, 'kind': 'openai_tts', 'name': 'Kokoro', 'tag': '语音合成', 'port': s_tts.server_port, 'budget': 2},
                 {'id': ext_web, 'kind': 'custom_web', 'name': 'OpenWebUI', 'tag': '托管WebUI', 'port': web_port, 'budget': 2,
-                 'cmd': f'{sys.executable} {dummy_web}', 'cwd': str(tmp)},
+                 'cmd': f'"{sys.executable}" "{dummy_web}"', 'cwd': str(tmp)},
             ],
             'llms': str(tmp),
             'exclusive': False,
