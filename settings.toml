@@ -1,0 +1,51 @@
+# 修改后重启。默认按相对目录工作，也可在“设置”或“查找本机程序”中指向任意本地目录。
+comfy_port = 8188
+# audio.cpp 的可执行文件。默认从 PATH 中查找，也可填写绝对路径。
+audio_cli = "audiocpp_cli"
+backend = "cuda"
+# 直接指定一个已有 GGUF 的路径，或留空自动在 models 目录中寻找。
+base = ""
+design = ""
+# 可将目录改成已有路径。目录中只放你信任且允许本机使用的文件。
+models = "models"
+voices = "voices"
+workflows = "workflows"
+# 空闲显存低于该值时等待，最多等 5 分钟。0 表示仅采用各工具预算及余量。
+min_free_mib = 0
+# true 表示读不到 nvidia-smi 时拒绝 GPU 任务
+require_gpu_stats = true
+# 可在原生窗口设置。窗口配置保存在 machine.json，优先级高于此文件。
+kobold = ""
+llms = "~/AI/Models/LLM"
+kport = 5001
+ctx = 16384
+exclusive = true
+margin = 512
+ram_min = 2048
+v_image = 4608
+v_base = 3072
+v_design = 3072
+v_chat = 0
+comfy_python = ""
+comfy_main = ""
+
+# 本地 InvokeAI，留空程序和运行目录时只连接已有服务
+invoke_port = 9090
+invoke_exe = ""
+invoke_root = ""
+v_invoke = 4608
+
+# 本地 GPT-SoVITS / VoiceStudio 角色配音（留空则隐藏此栏目，不影响其他用户）
+gsv_dir = ""
+voice_studio_dir = ""
+gsv_port = 9880
+studio_port = 9888
+v_dubbing = 3072
+audio_out = ""
+
+economy = true
+tray = false
+low_ram_comfy = true
+extra = []
+enable_ref = false
+cards = []

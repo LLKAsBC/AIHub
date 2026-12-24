@@ -1,0 +1,17 @@
+AIHub 1.0 • third-party notices
+
+Desktop builds contain Python, Qt for Python (PySide6 / Shiboken6), Qt WebEngine with Chromium components, NumPy, FastAPI, Uvicorn, HTTPX, Pydantic, MCP, psutil, filelock and their dependencies. Third-party licenses and notices apply independently. See accompanying license files. The Linux executable uses the PyInstaller bootloader and the AppImage type-2 runtime. The Windows portable package uses the CPython embeddable distribution.
+
+https://www.python.org/downloads/
+https://pypi.org/project/PySide6/
+https://www.qt.io/licensing/open-source-lgpl-obligations
+https://code.qt.io/cgit/pyside/pyside-setup.git/
+https://code.qt.io/cgit/qt/qtwebengine.git/
+https://github.com/AppImage/type2-runtime
+https://github.com/pyinstaller/pyinstaller
+
+Engine packages are not included. Each optional component is obtained from the release URLs in packages.json. Review the upstream license and applicable model terms before using or redistributing them.
+https://github.com/ggml-org/llama.cpp
+https://github.com/leejet/stable-diffusion.cpp
+https://github.com/0xShug0/audio.cpp
+https://github.com/FFmpeg-Builds/FFmpeg-Builds

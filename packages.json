@@ -1,0 +1,236 @@
+[
+  {
+    "engine": "llama",
+    "platform": "linux",
+    "backend": "Vulkan",
+    "release": "b13597",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13597",
+    "assets": [
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13597/llama-b13597-bin-ubuntu-vulkan-x64.tar.gz",
+        "size": 29466023,
+        "sha": "f5119c920bc32c7be7b5ff0e56a8bc7df738ccb40132d96f0792a73edbd6bc6e"
+      }
+    ]
+  },
+  {
+    "engine": "llama",
+    "platform": "linux",
+    "backend": "CPU",
+    "release": "b13597",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13597",
+    "assets": [
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13597/llama-b13597-bin-ubuntu-x64.tar.gz",
+        "size": 24794785,
+        "sha": "293962eee48528f6db337469c03056ab02c59c910e8951a18ba9022d304470d5"
+      }
+    ]
+  },
+  {
+    "engine": "llama",
+    "platform": "linux",
+    "backend": "CUDA 12",
+    "release": "b13597",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13597",
+    "assets": [
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13597/cudart-llama-b13597-bin-ubuntu-cuda-12.8-x64.tar.gz",
+        "size": 594379619,
+        "sha": "29a0b694d3bd956a66a37290c8cf83b711fcdca5e4cdb4a92221545c612d015b"
+      },
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13597/llama-b13597-bin-ubuntu-cuda-12.8-x64.tar.gz",
+        "size": 253985999,
+        "sha": "0cb679f32be951cf3778ae05bcf9dc86129203de52454c26c42ce8fea7a59cac"
+      }
+    ]
+  },
+  {
+    "engine": "llama",
+    "platform": "windows",
+    "backend": "Vulkan",
+    "release": "b13597",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13597",
+    "assets": [
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13597/llama-b13597-bin-win-vulkan-x64.zip",
+        "size": 31131619,
+        "sha": "b9531afc45a429641f093ec10a77d03a9674661e942383cefca9a3a0089d8383"
+      }
+    ]
+  },
+  {
+    "engine": "llama",
+    "platform": "windows",
+    "backend": "CPU",
+    "release": "b13597",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13597",
+    "assets": [
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13597/llama-b13597-bin-win-cpu-x64.zip",
+        "size": 27749835,
+        "sha": "3a8c3b12644b3a8ad30b72eab46c876f9cb96cfffc7fdec5f1503ba9573794f2"
+      }
+    ]
+  },
+  {
+    "engine": "llama",
+    "platform": "windows",
+    "backend": "CUDA 12",
+    "release": "b13597",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13597",
+    "assets": [
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13597/cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "size": 391443627,
+        "sha": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"
+      },
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13597/llama-b13597-bin-win-cuda-12.4-x64.zip",
+        "size": 407689722,
+        "sha": "b915c6c05050852fc3167bb781ff173102e4a4942c547b80a5bd080060f55a0c"
+      }
+    ]
+  },
+  {
+    "engine": "audio",
+    "platform": "linux",
+    "backend": "Vulkan",
+    "release": "v0.9.9",
+    "source": "https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.9",
+    "assets": [
+      {
+        "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.9/audio-v0.9.9-bin-ubuntu-x64-vulkan-portable.tar.gz",
+        "size": 95517504,
+        "sha": "6c01ed5f6a6a6add1d15978ed91f4e229f0f10bbaa7f4a7eb1dd98f7ad8a4564"
+      }
+    ]
+  },
+  {
+    "engine": "audio",
+    "platform": "linux",
+    "backend": "CPU",
+    "release": "v0.9.9",
+    "source": "https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.9",
+    "assets": [
+      {
+        "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.9/audio-v0.9.9-bin-ubuntu-x64-cpu-portable.tar.gz",
+        "size": 81688095,
+        "sha": "a5bd44b4b24f59fd2ad04f9ae9910c53ed6212cfda90ccdf045bad4fc2ad388f"
+      }
+    ]
+  },
+  {
+    "engine": "audio",
+    "platform": "windows",
+    "backend": "Vulkan",
+    "release": "v0.9.9",
+    "source": "https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.9",
+    "assets": [
+      {
+        "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.9/audio-v0.9.9-bin-windows-x64-vulkan-portable.zip",
+        "size": 59411087,
+        "sha": "99e8a05111441e504b9c3df7a4f8c4a3d79abc3fd2c4ea14e50d09e11718295f"
+      }
+    ]
+  },
+  {
+    "engine": "audio",
+    "platform": "windows",
+    "backend": "CPU",
+    "release": "v0.9.9",
+    "source": "https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.9",
+    "assets": [
+      {
+        "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.9/audio-v0.9.9-bin-windows-x64-cpu-portable.zip",
+        "size": 42075187,
+        "sha": "ff5bd6f59d5ab11b765f0b1253df74da63b4edf153845d68064ddfa2decc410f"
+      }
+    ]
+  },
+  {
+    "engine": "sd",
+    "platform": "linux",
+    "backend": "Vulkan",
+    "release": "master-1282-96eeca1",
+    "source": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1282-96eeca1",
+    "assets": [
+      {
+        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+        "size": 48714199,
+        "sha": "41b110fb4f4f5c5fbea606f2fdebca290f786f496052ac6f8776733da2a8e188"
+      }
+    ]
+  },
+  {
+    "engine": "sd",
+    "platform": "linux",
+    "backend": "CPU",
+    "release": "master-1282-96eeca1",
+    "source": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1282-96eeca1",
+    "assets": [
+      {
+        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-Linux-Ubuntu-24.04-x86_64.zip",
+        "size": 35502712,
+        "sha": "7a665ebdfd7a8e974ac8fe74fbb6c6dc68c805db24888bf1f6d7add96b2cab00"
+      }
+    ]
+  },
+  {
+    "engine": "sd",
+    "platform": "windows",
+    "backend": "Vulkan",
+    "release": "master-1282-96eeca1",
+    "source": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1282-96eeca1",
+    "assets": [
+      {
+        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-win-vulkan-x64.zip",
+        "size": 32809092,
+        "sha": "d485f1439d70c6f2d7a768e2e69206281e591fc448da7da2cca22a8b23ac1550"
+      }
+    ]
+  },
+  {
+    "engine": "sd",
+    "platform": "windows",
+    "backend": "CPU",
+    "release": "master-1282-96eeca1",
+    "source": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1282-96eeca1",
+    "assets": [
+      {
+        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1282-96eeca1/sd-master-96eeca1-bin-win-cpu-x64.zip",
+        "size": 20724473,
+        "sha": "462cd3f7a9a5351e2be197cc6dcd40ded1eb1d97c0b3594a095dc12b1af227aa"
+      }
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "platform": "linux",
+    "backend": "GPL",
+    "release": "autobuild-2026-12-21-12-44",
+    "source": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-21-12-44",
+    "assets": [
+      {
+        "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-21-12-44/ffmpeg-N-130505-g065ec55e1d-linux64-gpl.tar.xz",
+        "size": 65144148,
+        "sha": "097ae9eb4215e26109643a845649faa13fa54777fb9fae33431737f248ae1898"
+      }
+    ]
+  },
+  {
+    "engine": "ffmpeg",
+    "platform": "windows",
+    "backend": "GPL",
+    "release": "autobuild-2026-12-21-12-44",
+    "source": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-21-12-44",
+    "assets": [
+      {
+        "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-21-12-44/ffmpeg-N-130505-g065ec55e1d-win64-gpl.zip",
+        "size": 206305932,
+        "sha": "8dc31ff54a61f0abe9482ec5a9d077d4bcc565e1b961aef1409966f0c4f1b016"
+      }
+    ]
+  }
+]

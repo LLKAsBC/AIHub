@@ -1,0 +1,15 @@
+开发与复测
+
+源码测试使用单独的 Python 3.12 / 3.13 虚拟环境。安装 requirements.txt 后运行 python launch.py。应用启动时使用自己的数据目录，运行自动化测试前请退出旧实例。Linux 可分别运行 tests/check.py、tests/services.py、tests/desktop_smoke.py、tests/panels.py、tests/audio_edit.py、tests/voice.py、tests/native_controls.py。测试时使用临时目录，避免改写已有数据。
+
+Linux x64 构建使用 Debian 13 的系统 CPython 3.13 独立环境，安装 PyInstaller。在源码根目录运行
+pyinstaller --noconfirm --onedir --name AIHub --add-data settings.toml:. --add-data packages.json:. --collect-submodules uvicorn --collect-data mcp --hidden-import socksio --exclude-module PyQt5 --exclude-module tkinter --exclude-module numpy.tests --exclude-module pytest launch.py
+准备 type2-runtime 和 mksquashfs 4.6，调用
+python packaging/linux.py dist/AIHub /path/to/runtime-x86_64 AIHub.AppImage
+Linux 平台兼容性取决于构建系统与目标机的 glibc、图形库等。正式发布前需在目标机复验。
+
+Windows x64 便携版使用 CPython 3.12 官方嵌入包和 Windows wheels。下文以 build 作为独立构建目录，准备 python-3.12.10-embed-amd64.zip 为 build/winpy.zip。使用 Zig 0.13 编译 native 启动器。
+zig cc -target x86_64-windows-gnu -Os -s -municode -Wl,--subsystem,windows packaging/launcher.c -o build/AIHub.exe
+uv pip install --target build/winlibs --python-version 3.12 --python-platform x86_64-pc-windows-msvc --only-binary :all: -r requirements.txt
+python packaging/windows.py build
+将组装好的 AIHub-Windows-1.0 目录整体打包。正式发布前需在 Windows 上测试 GUI、本机进程、MCP 及设备驱动。
