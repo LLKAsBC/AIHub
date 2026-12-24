@@ -13,10 +13,10 @@ machine.json
 library.json
 presets.json
 last.json
-output/
-chats/
-personas/
-models/
-voices/
-engines/
-workflows/
+/output/
+/chats/
+/personas/
+/models/
+/voices/
+/engines/
+/workflows/
