@@ -280,7 +280,7 @@ def installed(root,role):
 
 def packages():
     if platform.machine().lower() not in ('amd64','x86_64'):return []
-    return [p for p in json.loads((SRC/'packages.json').read_text()) if p['platform']==PLATFORM]
+    return [p for p in json.loads((SRC/'packages.json').read_text('utf-8')) if p['platform']==PLATFORM]
 def download(a,target,report):
     h=hashlib.sha256()
     with httpx.stream('GET',a['url'],follow_redirects=True,timeout=50) as res,target.open('wb') as out:

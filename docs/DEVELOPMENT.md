@@ -66,7 +66,7 @@ flowchart TB
 
 ### P1 · 工程结构与跨平台
 - [ ] **拆分 `desktop.py`（消除单文件膨胀）**：当前 `desktop.py` 超过 1700 行，计划拆分为 `ui/sidebar.py`、`ui/image_panel.py`、`ui/settings_dialog.py`、`ui/queue_panel.py` 等独立模块。
-- [ ] **自动化 CI 与 Windows 真机验证**：补充 GitHub Actions 跑通无头 pytest / UI smoke test，并在 Windows x64 实测打包产物与 CUDA/Vulkan 路径兼容。
+- [ ] **本地回归测试与 Windows 真机验证**：完善本地无头 pytest / UI smoke test，并在 Windows x64 实测手动打包产物与 CUDA/Vulkan 路径兼容（已停用云端自动构建，统一本地手动打包发布）。
 - [ ] **预设包与模型清单标准化**：让每个 ComfyUI 预设附带可选的依赖声明，便于用户一键查看缺失权重。
 
 ---

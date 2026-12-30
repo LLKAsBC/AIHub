@@ -84,4 +84,4 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python tests/adapters_and_cards.py
 
 - 本项目不包含任何模型权重或推理引擎二进制文件；内置可选引擎通过 `packages.json` 从官方上游 Release 拉取并校验 SHA-256。
 - 第三方依赖许可说明见 [THIRD-PARTY.txt](THIRD-PARTY.txt)（PySide6 / Qt WebEngine 遵循 LGPLv3，发行包以动态链接目录形式分发）。
-- 本项目源码基于 [MIT License](LICENSE) 开源。
+- 本项目源码基于 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) 开源。

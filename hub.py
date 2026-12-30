@@ -14,9 +14,9 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import Literal
 
 ROOT = user_dir()
-CFG = tomllib.loads((ROOT/'settings.toml').read_text())
+CFG = tomllib.loads((ROOT/'settings.toml').read_text('utf-8'))
 if (ROOT/'machine.json').is_file():
-    CFG.update(json.loads((ROOT/'machine.json').read_text()))
+    CFG.update(json.loads((ROOT/'machine.json').read_text('utf-8')))
 assert CFG['kport'] not in (8766,CFG['comfy_port'])
 HOST = '127.0.0.1:8766'
 ORIGIN = 'http://' + HOST
@@ -513,6 +513,6 @@ def serve():
     global server
     import uvicorn
     os.umask(0o077)
-    server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=8766,proxy_headers=False,access_log=False,loop='asyncio',http='h11',ws='none'))
+    server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=8766,proxy_headers=False,access_log=False,log_config=None,loop='asyncio',http='h11',ws='none'))
     server.run()
 if __name__=='__main__':serve()

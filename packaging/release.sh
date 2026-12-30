@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build versioned Linux AppImage into releases/AIHub-<VERSION>-x86_64.AppImage
+# Build versioned Linux AppImage into release/AIHub-<VERSION>-x86_64.AppImage
 # Usage: bash packaging/release.sh [VERSION]   (default: 1.0)
 set -euo pipefail
 
@@ -7,7 +7,7 @@ VERSION="${1:-1.0}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-mkdir -p build releases
+mkdir -p build release
 
 if [ ! -x "build/runtime-x86_64" ]; then
   echo "Downloading AppImage type2-runtime..."
@@ -22,6 +22,7 @@ fi
   --name AIHub \
   --add-data "settings.toml:." \
   --add-data "packages.json:." \
+  --add-data "assets/icons:assets/icons" \
   --collect-submodules uvicorn \
   --collect-data mcp \
   --hidden-import socksio \
@@ -37,6 +38,6 @@ fi
   --exclude-module pytest \
   launch.py
 
-OUT="releases/AIHub-${VERSION}-x86_64.AppImage"
+OUT="release/AIHub-${VERSION}-x86_64.AppImage"
 .venv/bin/python packaging/linux.py dist/AIHub build/runtime-x86_64 "$OUT"
 echo "Release ready: $ROOT/$OUT"

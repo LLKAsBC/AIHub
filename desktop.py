@@ -21,9 +21,25 @@ from native import Inspector
 from params import Load
 ROOT=user_dir()
 MACHINE=ROOT/'machine.json'
+def _app_icon_path():
+    roots=[]
+    if getattr(sys,'frozen',False) and hasattr(sys,'_MEIPASS'):
+        roots.append(Path(sys._MEIPASS))
+    roots.append(Path(__file__).resolve().parent)
+    roots.append(SRC)
+    for base in roots:
+        for rel in ('assets/icons/aihub.png','assets/icons/aihub-512.png','assets/icons/AIHub-1024.png'):
+            p=base/rel
+            if p.is_file():return p
+    return None
+
+def _app_icon():
+    p=_app_icon_path()
+    return QIcon(str(p)) if p is not None else QIcon()
+
 def config():
-    cfg=tomllib.loads((ROOT/'settings.toml').read_text())
-    if MACHINE.exists():cfg.update(json.loads(MACHINE.read_text()))
+    cfg=tomllib.loads((ROOT/'settings.toml').read_text('utf-8'))
+    if MACHINE.exists():cfg.update(json.loads(MACHINE.read_text('utf-8')))
     prepare(cfg)
     return cfg
 
@@ -334,7 +350,7 @@ class Settings(QDialog):
         except ValueError as e:
             QMessageBox.warning(self,'配置有误',str(e));return
         tmp=MACHINE.with_suffix('.tmp')
-        tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2))
+        tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf-8')
         tmp.replace(MACHINE);self.accept()
 
 def api(route,data=None):
@@ -356,7 +372,7 @@ class Main(QWidget):
         self.resize(1440,925);self.setMinimumSize(935,665)
         self.web=None;self.web_port=None;self.web_name='';self.web_profile=None
         self.prefs=ROOT/'.panel.json'
-        try:self.localpanels=json.loads(self.prefs.read_text())
+        try:self.localpanels=json.loads(self.prefs.read_text('utf-8'))
         except (ValueError,OSError):self.localpanels={}
         if not isinstance(self.localpanels,dict):self.localpanels={}
         self.state={};self.kind='';self.busy=False;self.tasks=[];self.preview=preview
@@ -687,7 +703,8 @@ class Main(QWidget):
             if self.track is not None:
                 self.lower.setTabVisible(0,False);self.lower.setCurrentIndex(self.queue_index)
         self.build_professional()
-        icon=self.style().standardIcon(QStyle.SP_ComputerIcon)
+        icon=_app_icon()
+        if icon.isNull():icon=self.style().standardIcon(QStyle.SP_ComputerIcon)
         self.setWindowIcon(icon)
         if not preview:
             if self.cfg.get('tray') and QSystemTrayIcon.isSystemTrayAvailable():
@@ -1098,7 +1115,7 @@ class Main(QWidget):
                     if any(self.selector.itemData(i)==n for i in range(self.default_count)):raise ValueError('此端口已有内置入口。')
                     panels[title]=n
                 temp=self.prefs.with_suffix('.tmp')
-                temp.write_text(json.dumps(panels,ensure_ascii=False));temp.replace(self.prefs)
+                temp.write_text(json.dumps(panels,ensure_ascii=False),'utf-8');temp.replace(self.prefs)
             except (OSError,ValueError) as e:
                 hint.setText(str(e));return
             self.localpanels=panels
@@ -1617,7 +1634,7 @@ class Main(QWidget):
             d.exec()
         elif path.suffix=='.txt':
             d=QDialog(self);d.resize(630,420);d.setWindowTitle(jname+' · 单轮答复')
-            v=QVBoxLayout(d);out=QPlainTextEdit();out.setPlainText(path.read_text());out.setReadOnly(True);v.addWidget(out);d.exec()
+            v=QVBoxLayout(d);out=QPlainTextEdit();out.setPlainText(path.read_text('utf-8',errors='replace'));out.setReadOnly(True);v.addWidget(out);d.exec()
         else:open_local(path)
     def canceljob(self):
         item=self.jobs.currentItem()
@@ -1752,6 +1769,9 @@ def run():
     (ROOT/'output').mkdir(exist_ok=True)
     QApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
     app=QApplication(sys.argv);app.setStyle('Fusion');app.setStyleSheet(STYLE)
+    app.setDesktopFileName('AIHub')
+    icon=_app_icon()
+    if not icon.isNull():app.setWindowIcon(icon)
     main=Main();main.showMaximized()
     sys.exit(app.exec())
 
